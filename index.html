@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>메이컷 스튜디오 | 프리미엄 학원·전문직 모바일 전환 퍼널 쇼룸 데모</title>
+  <meta name="description" content="광고 클릭 후 10초 안에 실적 확인·레벨테스트 예약·전화 연결까지 이어지는 메이컷 스튜디오 전용 모바일 전환 페이지 쇼룸 샘플입니다." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B1626;
+      --navy-card: #13233A;
+      --ivory: #F5F1E8;
+      --ivory-pure: #FAF8F3;
+      --gold: #C9A45C;
+      --gold-bright: #E6C98B;
+      --emerald: #1C4B3E;
+      --text-light: #EAE6DC;
+      --text-muted: #9AA8BC;
+      --text-dark: #1E293B;
+      --text-body: #334155;
+      --border-navy: rgba(201, 164, 92, 0.24);
+      --border-ivory: rgba(11, 22, 38, 0.10);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 14px 36px rgba(6, 13, 24, 0.24);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html {
+      scroll-behavior: smooth;
+      background: #060C16;
+      color: var(--text-light);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(201, 164, 92, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(28, 75, 62, 0.12), transparent 50%),
+        #060C16;
+    }
+    .shell {
+      width: 100%;
+      max-width: 480px;
+      background: var(--navy);
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.55);
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+    .serif { font-family: 'Noto Serif KR', Georgia, serif; }
+
+    /* Showroom Sample Banner */
+    .sample-ribbon {
+      background: #1C4B3E;
+      color: #F5F1E8;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 12px;
+      letter-spacing: -0.01em;
+      border-bottom: 1px solid rgba(230, 201, 139, 0.32);
+    }
+    .sample-ribbon strong { color: var(--gold-bright); }
+
+    /* Top Minimal Trust Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(11, 22, 38, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 164, 92, 0.18);
+    }
+    .brand { display: flex; flex-direction: column; gap: 1px; }
+    .brand-en { font-family: Georgia, serif; font-size: 10px; letter-spacing: 0.18em; color: var(--gold-bright); font-weight: 700; }
+    .brand-kr { font-size: 14px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.02em; }
+    .top-call {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 12px; border-radius: 999px;
+      background: rgba(201, 164, 92, 0.14); border: 1px solid rgba(201, 164, 92, 0.42);
+      color: var(--gold-bright); text-decoration: none; font-size: 12px; font-weight: 700;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      padding: 26px 20px 28px;
+      background:
+        linear-gradient(180deg, rgba(11, 22, 38, 0.72) 0%, rgba(11, 22, 38, 0.87) 52%, #0B1626 100%),
+        url('./assets/hero_lib.jpg') center 28% / cover no-repeat;
+      border-bottom: 1px solid var(--border-navy);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px;
+      background: rgba(28, 75, 62, 0.55); border: 1px solid rgba(230, 201, 139, 0.35);
+      font-size: 11px; font-weight: 700; color: var(--gold-bright); margin-bottom: 14px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-bright); display: inline-block; }
+    .hero h1 { font-size: 27px; line-height: 1.32; font-weight: 800; letter-spacing: -0.03em; color: #FFFFFF; margin-bottom: 10px; word-break: keep-all; }
+    .hero h1 .hl { color: var(--gold-bright); }
+    .hero-sub { font-size: 14.5px; line-height: 1.55; color: #D5DCE6; margin-bottom: 18px; word-break: keep-all; }
+
+    .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 18px; }
+    .proof-card {
+      background: rgba(19, 35, 58, 0.86); border: 1px solid rgba(201, 164, 92, 0.28);
+      border-radius: var(--radius-md); padding: 11px 12px; backdrop-filter: blur(6px);
+    }
+    .proof-kicker { font-size: 10.5px; font-weight: 700; color: var(--gold-bright); margin-bottom: 3px; }
+    .proof-val { font-size: 13.5px; font-weight: 700; color: #FFFFFF; line-height: 1.32; letter-spacing: -0.02em; }
+
+    .cta-stack { display: flex; flex-direction: column; gap: 9px; }
+    .btn-primary {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 15px 18px; border-radius: 13px; border: none;
+      background: linear-gradient(135deg, #D8B467 0%, #B89042 100%);
+      color: #0B1626; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em;
+      text-decoration: none; cursor: pointer; box-shadow: 0 10px 24px rgba(201, 164, 92, 0.28);
+    }
+    .btn-secondary {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 13px 16px; border-radius: 13px;
+      border: 1px solid rgba(234, 230, 220, 0.26); background: rgba(19, 35, 58, 0.72);
+      color: #F5F1E8; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer;
+    }
+    .hero-note { margin-top: 10px; text-align: center; font-size: 11.5px; color: var(--text-muted); }
+
+    .section { padding: 34px 20px; }
+    .section-ivory { background: var(--ivory); color: var(--text-dark); }
+    .section-label { font-family: Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+    .section-ivory .section-label { color: #9A7734; }
+    .section-title { font-size: 22px; font-weight: 800; line-height: 1.34; letter-spacing: -0.03em; margin-bottom: 8px; word-break: keep-all; }
+    .section-desc { font-size: 14px; line-height: 1.58; color: var(--text-muted); margin-bottom: 20px; word-break: keep-all; }
+    .section-ivory .section-desc { color: var(--text-body); }
+
+    /* 3 Conversion Leak Comparison Card */
+    .leak-card {
+      background: var(--navy-card);
+      border: 1px solid rgba(201, 164, 92, 0.34);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .leak-item {
+      background: rgba(11, 22, 38, 0.55);
+      border-radius: 11px;
+      padding: 12px 13px;
+      border-left: 3px solid var(--gold);
+    }
+    .leak-head { font-size: 13.5px; font-weight: 800; color: var(--gold-bright); margin-bottom: 4px; }
+    .leak-body { font-size: 12.8px; line-height: 1.52; color: #D4DCE8; word-break: keep-all; }
+
+    /* Grade Switcher */
+    .grade-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .grade-tab {
+      padding: 12px 6px; border-radius: 12px; border: 1px solid rgba(11, 22, 38, 0.14);
+      background: #FFFFFF; color: var(--text-body); font-size: 13.5px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .grade-tab small { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.72; margin-top: 2px; }
+    .grade-tab.active { background: var(--navy); color: var(--gold-bright); border-color: var(--navy); box-shadow: 0 8px 20px rgba(11, 22, 38, 0.18); }
+
+    .grade-panel { background: #FFFFFF; border: 1px solid var(--border-ivory); border-radius: var(--radius-lg); padding: 20px 18px; box-shadow: 0 10px 26px rgba(11, 22, 38, 0.06); }
+    .gp-tag { display: inline-block; padding: 4px 10px; border-radius: 6px; background: rgba(28, 75, 62, 0.10); color: var(--emerald); font-size: 11.5px; font-weight: 800; margin-bottom: 8px; }
+    .gp-title { font-size: 18px; font-weight: 800; color: var(--navy); line-height: 1.38; margin-bottom: 12px; word-break: keep-all; }
+    .gp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
+    .gp-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; line-height: 1.5; color: var(--text-body); word-break: keep-all; }
+    .gp-check { flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--navy); color: var(--gold-bright); font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+    .gp-result { background: var(--ivory-pure); border-left: 3px solid var(--gold); border-radius: 8px; padding: 11px 13px; font-size: 13px; line-height: 1.5; color: var(--navy); font-weight: 600; margin-bottom: 16px; }
+    .gp-cta { width: 100%; padding: 13px; border-radius: 11px; border: none; background: var(--navy); color: var(--gold-bright); font-size: 14px; font-weight: 800; cursor: pointer; }
+
+    /* Quote */
+    .quote-box {
+      border-radius: var(--radius-lg); padding: 26px 20px; text-align: center;
+      background: linear-gradient(180deg, rgba(11, 22, 38, 0.72), rgba(11, 22, 38, 0.88)), url('./assets/ivy_arch.jpg') center / cover no-repeat;
+      border: 1px solid rgba(201, 164, 92, 0.35);
+    }
+    .quote-text { font-size: 18px; line-height: 1.55; font-weight: 600; color: #FFFFFF; word-break: keep-all; margin-bottom: 10px; }
+    .quote-sub { font-size: 12px; color: var(--gold-bright); letter-spacing: 0.06em; }
+
+    /* Booking Form */
+    .form-card { background: var(--navy-card); border: 1px solid rgba(201, 164, 92, 0.38); border-radius: var(--radius-lg); padding: 22px 18px; box-shadow: var(--shadow-card); }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--gold-bright); margin-bottom: 7px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(234, 230, 220, 0.22); background: rgba(11, 22, 38, 0.65); color: #DDE3EC; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .chip.selected { background: var(--gold-bright); color: #0B1626; border-color: var(--gold-bright); font-weight: 800; }
+    .input { width: 100%; padding: 13px 14px; border-radius: 11px; border: 1px solid rgba(234, 230, 220, 0.24); background: rgba(11, 22, 38, 0.78); color: #FFFFFF; font-size: 15px; font-family: inherit; outline: none; }
+    .input::placeholder { color: #7C8CA3; }
+    .confirm-box { display: none; margin-top: 14px; background: rgba(28, 75, 62, 0.38); border: 1px solid rgba(230, 201, 139, 0.45); border-radius: 12px; padding: 15px; }
+    .confirm-box.show { display: block; }
+    .confirm-title { font-size: 15px; font-weight: 800; color: var(--gold-bright); margin-bottom: 6px; }
+    .confirm-desc { font-size: 13px; line-height: 1.55; color: #EAE6DC; }
+
+    /* Footer */
+    .footer { padding: 26px 20px 30px; background: #08101C; border-top: 1px solid rgba(201, 164, 92, 0.16); font-size: 12.5px; color: var(--text-muted); line-height: 1.65; }
+    .footer-title { font-size: 14.5px; font-weight: 800; color: #FFFFFF; margin-bottom: 6px; }
+    .kmong-box {
+      margin-top: 16px; padding: 16px; border-radius: 13px;
+      background: linear-gradient(135deg, rgba(201, 164, 92, 0.16), rgba(28, 75, 62, 0.25));
+      border: 1px solid rgba(201, 164, 92, 0.45);
+    }
+    .kmong-box h3 { font-size: 14.5px; color: #FFFFFF; margin-bottom: 6px; }
+    .kmong-box p { font-size: 12.5px; color: #DCE3EE; margin-bottom: 12px; line-height: 1.52; }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; z-index: 50;
+      display: grid; grid-template-columns: 0.95fr 1.45fr; gap: 8px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(8, 16, 28, 0.94); backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(201, 164, 92, 0.28);
+    }
+    .sticky-call {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 13px 10px; border-radius: 11px; background: #162842;
+      border: 1px solid rgba(201, 164, 92, 0.36); color: #FFFFFF; font-size: 13px; font-weight: 800; text-decoration: none;
+    }
+    .sticky-book {
+      display: flex; align-items: center; justify-content: center;
+      padding: 13px 12px; border-radius: 11px;
+      background: linear-gradient(135deg, #D8B467 0%, #B89042 100%);
+      color: #0B1626; font-size: 13.5px; font-weight: 800; text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="sample-ribbon">
+      <strong>MAYCUT SHOWROOM SAMPLE</strong> · 가상 학원 데모 (실제 제작 시 원장님 상호·실적·영상 100% 맞춤 교체)
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-en">MAYCUT ENGLISH ACADEMY</span>
+        <span class="brand-kr">메이컷 잉글리시 아카데미 (샘플)</span>
+      </div>
+      <a class="top-call" href="#booking">📞 상담 체험</a>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> 릴스 광고 클릭 직후 첫 화면 예시</div>
+      <h1>초등 5학년이 <span class="hl">수능 영어 듣기</span>를<br />만점 받았다면?</h1>
+      <p class="hero-sub">
+        릴스에서 본 핵심 약속이 클릭 직후 첫 화면에 그대로 이어져 3초 이탈을 막고, 학부모가 바로 레벨테스트를 예약하게 만드는 전환 구조입니다.
+      </p>
+
+      <div class="proof-grid">
+        <div class="proof-card">
+          <div class="proof-kicker">핵심 실적 01</div>
+          <div class="proof-val">초등 고학년<br />수능 듣기 만점</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-kicker">핵심 실적 02</div>
+          <div class="proof-val">주요 영어 경시대회<br />대상 · 상위 입상</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-kicker">핵심 실적 03</div>
+          <div class="proof-val">중등 90점+ 내신 A<br />특목고·자사고 진학</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-kicker">핵심 실적 04</div>
+          <div class="proof-val">TOEFL · TOEIC<br />상위 공인 성취</div>
+        </div>
+      </div>
+
+      <div class="cta-stack">
+        <a class="btn-primary" href="#booking">1분 무료 레벨테스트 예약 체험하기 →</a>
+        <a class="btn-secondary" href="https://kmong.com/gig/870245" target="_blank" rel="noopener">✨ 내 업종(학원·병원·매장) 맞춤 제작 문의</a>
+      </div>
+      <p class="hero-note">※ 본 페이지는 메이컷 스튜디오의 전환 퍼널 구조 시연용 가상 샘플입니다.</p>
+    </section>
+
+    <!-- 3 LEAKS SOLVED -->
+    <section class="section">
+      <div class="section-label">CONVERSION ARCHITECTURE</div>
+      <h2 class="section-title">광고비 그대로 문의가 2~3배<br />늘어나는 3가지 설계 비밀</h2>
+      <p class="section-desc">
+        단순 홈페이지나 블로그 링크 대신, 릴스 광고 전용 모바일 상담 페이지를 연결해야 하는 이유입니다.
+      </p>
+
+      <div class="leak-card">
+        <div class="leak-item">
+          <div class="leak-head">① 0초 메시지 일치 (Message Match)</div>
+          <div class="leak-body">릴스 첫 줄의 핵심 약속이 클릭 직후 첫 화면 헤드라인에 100% 그대로 이어져 “내가 찾던 곳”이라는 확신을 즉시 줍니다.</div>
+        </div>
+        <div class="leak-item">
+          <div class="leak-head">② 스크롤 전 3초 신뢰 증명 (Above-the-Fold Proof)</div>
+          <div class="leak-body">긴 인사말 대신 핵심 실적 배지 4종과 30초 브랜드 필름을 첫 구간에 배치해 신뢰 검증 시간을 3초로 줄입니다.</div>
+        </div>
+        <div class="leak-item">
+          <div class="leak-head">③ 엄지 하나로 끝나는 무마찰 전환 (Zero-Friction CTA)</div>
+          <div class="leak-body">방문자가 타겟(학년/시술/평형)을 1탭 선택하면 3항목 예약 폼과 하단 고정 전화·문자 버튼으로 즉시 상담이 접수됩니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE GRADE ROADMAP -->
+    <section class="section section-ivory">
+      <div class="section-label">INTERACTIVE DEMO</div>
+      <h2 class="section-title">학년·시술·평형별 맞춤 탭을<br />직접 눌러보세요</h2>
+      <p class="section-desc">
+        학원(유치/초등/중등), 치과(임플란트/교정/미백), 인테리어(20평/30평/40평+) 등 어떤 업종에도 바로 적용됩니다.
+      </p>
+
+      <div class="grade-tabs">
+        <button class="grade-tab" data-grade="kinder" type="button">유치부<small>5~7세</small></button>
+        <button class="grade-tab active" data-grade="elem" type="button">초등부<small>초1~초6</small></button>
+        <button class="grade-tab" data-grade="mid" type="button">중등부<small>중1~중3</small></button>
+      </div>
+
+      <div class="grade-panel">
+        <span class="gp-tag" id="gpTag">초등부 · 학년의 한계를 넘는 심화 영어</span>
+        <h3 class="gp-title" id="gpTitle">초등 시기에 이미 수능 듣기와<br />원서 토론의 탄탄한 뼈대를 세웁니다</h3>
+        <ul class="gp-list" id="gpList">
+          <li><span class="gp-check">✓</span><span>원어민·한국인 교사 균형 수업으로 말하기와 독해·문법을 동시에 완성합니다.</span></li>
+          <li><span class="gp-check">✓</span><span>정밀 레벨테스트 결과에 따른 실력별 맞춤 반편성으로 학습 밀도를 높입니다.</span></li>
+          <li><span class="gp-check">✓</span><span>원서 정독·에세이·발표 훈련을 통해 중등 내신까지 끊김 없이 연결합니다.</span></li>
+        </ul>
+        <div class="gp-result" id="gpResult">🏆 맞춤 실적 하이라이트: 학원/병원/시공사의 실제 검증 숫자를 이 자리에 강조 배치합니다.</div>
+        <button class="gp-cta" id="gpCta" type="button">선택 과정 무료 진단 예약하기 →</button>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="section">
+      <div class="quote-box">
+        <p class="quote-text serif">“영상은 시선을 잡고,<br />전용 모바일 페이지가 매출을 결정합니다.”</p>
+        <div class="quote-sub">MAYCUT STUDIO · HIGH-TICKET FUNNEL SYSTEM</div>
+      </div>
+    </section>
+
+    <!-- ZERO-FRICTION FORM DEMO -->
+    <section class="section" id="booking" style="padding-top: 0;">
+      <div class="section-label">30-SEC BOOKING DEMO</div>
+      <h2 class="section-title">3항목 초간편 예약 폼<br />직접 체험해 보세요</h2>
+      <p class="section-desc">실제 납품 시 대표님 전화번호·문자·카카오 채널·이메일 알림으로 즉시 연결됩니다.</p>
+
+      <div class="form-card">
+        <form id="demoForm">
+          <input type="hidden" id="gradeInput" value="초등부 (초1~초6)" />
+          <input type="hidden" id="timeInput" value="오후 (14:00~18:00)" />
+
+          <div class="field">
+            <label>1. 상담 대상 선택</label>
+            <div class="chip-group" id="gradeChips">
+              <button type="button" class="chip" data-val="유치부 (5~7세)">유치부</button>
+              <button type="button" class="chip selected" data-val="초등부 (초1~초6)">초등부</button>
+              <button type="button" class="chip" data-val="중등부 (중1~중3)">중등부</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>2. 희망 상담 시간</label>
+            <div class="chip-group" id="timeChips">
+              <button type="button" class="chip" data-val="오전 (10:00~13:00)">오전</button>
+              <button type="button" class="chip selected" data-val="오후 (14:00~18:00)">오후</button>
+              <button type="button" class="chip" data-val="저녁 (18:00 이후)">저녁</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="phoneDemo">3. 연락처 (테스트용 임의 번호 입력 가능)</label>
+            <input class="input" id="phoneDemo" type="tel" placeholder="예: 010-0000-0000" required />
+          </div>
+
+          <button type="submit" class="btn-primary">무료 상담 접수 화면 체험하기 →</button>
+        </form>
+
+        <div class="confirm-box" id="confirmBox">
+          <div class="confirm-title">✓ 실제 고객 화면에서는 이렇게 즉시 접수됩니다</div>
+          <p class="confirm-desc" id="confirmText"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-title">MAYCUT STUDIO · 시네마 릴스 & 모바일 전환 퍼널</div>
+      <div>포트폴리오 쇼룸: 고깃집 CF · 카페 CF · 학원/병원/인테리어 전환 퍼널</div>
+
+      <div class="kmong-box">
+        <h3>우리 매장·학원·병원에도 이 구조 그대로 적용해 드립니다</h3>
+        <p>시네마 릴스 3부작 + 전용 모바일 전환 페이지 + 무료 HTTPS 호스팅(월 유지비 0원) 올인원 패키지를 크몽에서 안전하게 진행하실 수 있습니다.</p>
+        <a class="btn-primary" href="https://kmong.com/gig/870245" target="_blank" rel="noopener">크몽에서 패키지 구성·견적 보기 →</a>
+      </div>
+    </footer>
+
+    <nav class="sticky-bar">
+      <a class="sticky-call" href="#booking">⚡ 폼 체험</a>
+      <a class="sticky-book" href="https://kmong.com/gig/870245" target="_blank" rel="noopener">크몽 제작 문의 →</a>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      const data = {
+        kinder: {
+          tag: '유치부 · 영어 사고력의 첫 단추',
+          title: '놀이식 암기를 넘어,<br />영어로 생각하고 말하는 감각을 세웁니다',
+          bullets: [
+            '원어민 몰입 환경에서 듣기·발음·표현의 자연스러운 기초를 다집니다.',
+            '파닉스와 스토리북을 연계해 초등 원서 정독으로 매끄럽게 이어집니다.',
+            '초등 진학 시 커리큘럼 단절 없이 심화 트랙으로 자연 승급합니다.'
+          ],
+          result: '✨ 유치부 핵심 목표: 영어 자신감 형성 → 초등 원서 독해 조기 안착',
+          cta: '유치부 무료 입학 상담 체험하기 →',
+          chipVal: '유치부 (5~7세)'
+        },
+        elem: {
+          tag: '초등부 · 학년의 한계를 넘는 심화 영어',
+          title: '초등 시기에 이미 수능 듣기와<br />원서 토론의 탄탄한 뼈대를 세웁니다',
+          bullets: [
+            '원어민·한국인 교사 균형 수업으로 말하기와 독해·문법을 동시에 완성합니다.',
+            '정밀 레벨테스트 결과에 따른 실력별 맞춤 반편성으로 학습 밀도를 높입니다.',
+            '원서 정독·에세이·발표 훈련을 통해 중등 내신까지 끊김 없이 연결합니다.'
+          ],
+          result: '🏆 맞춤 실적 하이라이트: 학원/병원/시공사의 실제 검증 숫자를 이 자리에 강조 배치합니다.',
+          cta: '초등부 무료 레벨테스트 체험하기 →',
+          chipVal: '초등부 (초1~초6)'
+        },
+        mid: {
+          tag: '중등부 · 내신 A등급에서 특목고·대학까지',
+          title: '학교 내신 A등급과<br />상위 진학 목표를 실력으로 완성합니다',
+          bullets: [
+            '서술형·정밀 문법·고난도 독해 관리로 안정적인 내신 A등급을 유지합니다.',
+            '실전 영어 감각과 입시 대비를 균형 있게 설계한 정밀 커리큘럼을 제공합니다.',
+            '고등·대학 진학 후 공인 어학 고득점까지 이어지는 기본기를 완성합니다.'
+          ],
+          result: '🎓 중등·진학 성과 예시: 내신 A등급 · 특목고 진학 · 공인 어학 고득점',
+          cta: '중등부 정밀 진단 체험하기 →',
+          chipVal: '중등부 (중1~중3)'
+        }
+      };
+
+      const tabs = document.querySelectorAll('.grade-tab');
+      const gpTag = document.getElementById('gpTag');
+      const gpTitle = document.getElementById('gpTitle');
+      const gpList = document.getElementById('gpList');
+      const gpResult = document.getElementById('gpResult');
+      const gpCta = document.getElementById('gpCta');
+      const gradeInput = document.getElementById('gradeInput');
+      const gradeChips = document.querySelectorAll('#gradeChips .chip');
+      let currentVal = '초등부 (초1~초6)';
+
+      function pickGrade(v) {
+        currentVal = v;
+        gradeInput.value = v;
+        gradeChips.forEach((c) => c.classList.toggle('selected', c.dataset.val === v));
+      }
+
+      tabs.forEach((t) => {
+        t.addEventListener('click', () => {
+          const d = data[t.dataset.grade];
+          if (!d) return;
+          tabs.forEach((x) => x.classList.toggle('active', x === t));
+          gpTag.textContent = d.tag;
+          gpTitle.innerHTML = d.title;
+          gpList.innerHTML = d.bullets.map((b) => `<li><span class="gp-check">✓</span><span>${b}</span></li>`).join('');
+          gpResult.textContent = d.result;
+          gpCta.textContent = d.cta;
+          pickGrade(d.chipVal);
+        });
+      });
+
+      gpCta.addEventListener('click', () => {
+        pickGrade(currentVal);
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      gradeChips.forEach((c) => c.addEventListener('click', () => pickGrade(c.dataset.val)));
+      const timeInput = document.getElementById('timeInput');
+      const timeChips = document.querySelectorAll('#timeChips .chip');
+      timeChips.forEach((c) => c.addEventListener('click', () => {
+        timeInput.value = c.dataset.val;
+        timeChips.forEach((x) => x.classList.toggle('selected', x === c));
+      }));
+
+      document.getElementById('demoForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phone = document.getElementById('phoneDemo').value.trim();
+        if (!phone) return;
+        document.getElementById('confirmText').innerHTML =
+          `선택: <strong>${gradeInput.value}</strong> / <strong>${timeInput.value}</strong> / 연락처 <strong>${phone}</strong><br />실제 납품 버전에서는 원장님/대표님 전화·문자·카카오 채널로 즉시 연결됩니다.`;
+        document.getElementById('confirmBox').classList.add('show');
+      });
+    })();
+  </script>
+</body>
+</html>
